@@ -1,6 +1,6 @@
 Welcome to the **NetObserver** wiki!
 # en-US
-**NetObserver** - NetObserver is an open source, cross-platform .NET Standard 2.0 library that implements a set of networking utilities.
+**NetObserver** - is an open source, cross-platform .NET Standard 2.0 library that implements a set of networking utilities.
 It was originally planned as a small package for network tracing.
 
 The package is written by one person.
