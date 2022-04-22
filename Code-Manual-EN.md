@@ -28,7 +28,7 @@ Creates instances of the Ping and PingReply classes.
 
 - `public PingReply RequestIcmp(string hostname, int timeout)` - Accepts the name of the destination host to send a single ICMP-ECHO packet, with the specified response timeout. [return **PingReply**]
 
-- ` public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)` - Allows the developer to fully customize the ICMP request. [PingOptions](https://docs.microsoft.com/ru-ru/dotnet/api/system.net.networkinformation.pingoptions?view=net-6.0) includes: _TTL_ and _DontFragment_. [return **PingReply**]
+- ` public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)` - Allows the developer to fully customize the ICMP request. [PingOptions](https://docs.microsoft.com/en-us/dotnet/api/system.net.networkinformation.pingoptions?view=netstandard-2.0) includes: _TTL_ and _DontFragment_. [return **PingReply**]
 
 
 ## class `PingClassic` [Nostatic]
