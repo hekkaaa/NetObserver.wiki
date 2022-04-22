@@ -225,4 +225,82 @@ foreach (string route in result)
     Console.WriteLine(route);
 }
 ```
-![image](https://user-images.githubusercontent.com/46771781/164619276-a9673723-cad3-405f-b696-ec9013e49159.png)
+![image](https://user-images.githubusercontent.com/46771781/164619542-8cbe30ad-f659-45c7-8ba6-d01f5e2bca62.png)
+
+
+***
+
+### `public IEnumerable<string> GetIpTraceRoute(string hostname, int timeout, byte[] buffer, bool frag = _fragment, int ttl = 1, int maxTll = _maxTtl)`
+
+```csharp
+using NetObserver.TracerouteUtility;
+
+string hostname = "google.com";
+int timeout = 2000;
+byte[] buffer = new byte[32];
+bool fraq = true;
+int ttl = 1; // Start value ttl!
+int maxTtl = 32; 
+
+Traceroute testReques = new Traceroute();
+
+List<string> result = (List<string>)testReques.GetIpTraceRoute(hostname, timeout, buffer, fraq, ttl, maxTtl);
+
+foreach (string route in result)
+{
+    Console.WriteLine(route);
+}
+```
+
+![image](https://user-images.githubusercontent.com/46771781/164621715-2fb70049-0138-49b3-b035-8d02b7924c1d.png)
+
+
+***
+
+### `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname)`
+
+```csharp
+using NetObserver.TracerouteUtility;
+using System.Net.NetworkInformation;
+
+string hostname = "google.com";
+
+Traceroute testReques = new Traceroute();
+
+List<PingReply> result = (List<PingReply>)testReques.GetDetailTraceRoute(hostname);
+
+var tpm = result;
+```
+![image](https://user-images.githubusercontent.com/46771781/164641325-9c780fe3-81fb-4689-ba57-f95752728785.png)
+
+***
+### `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname, int timeout, byte[] buffer, bool frag = _fragment, int ttl = 1, int maxTtl = _maxTtl)`
+
+```csharp
+using NetObserver.TracerouteUtility;
+using System.Net.NetworkInformation;
+
+string hostname = "google.com";
+int timeout = 2000;
+byte[] buffer = new byte[32];
+bool fraq = true;
+int ttl = 1; // Start value ttl!
+int maxTtl = 32; 
+
+Traceroute testReques = new Traceroute();
+
+List<PingReply> result = (List<PingReply>)testReques.GetDetailTraceRoute(hostname, timeout, buffer, fraq, ttl, maxTtl);
+
+foreach(PingReply route in result)
+{
+    Console.WriteLine(route.Address);
+    Console.WriteLine(route.RoundtripTime);
+    Console.WriteLine(route.Status);
+    Console.WriteLine("---------------");
+}
+```
+
+![image](https://user-images.githubusercontent.com/46771781/164628602-79cf306e-a569-4a2b-9c1c-a734616f6b9a.png)
+
+![image](https://user-images.githubusercontent.com/46771781/164629991-b205bb86-bc5d-4fed-8881-05f3e596276e.png)
+
