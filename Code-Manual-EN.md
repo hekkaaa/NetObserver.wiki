@@ -1,1 +1,306 @@
-TBA
+# Structure
+
+> NetObserver.csproj
+>> **PingUtility(folder)**
+>>> _IcmpRequestSender.cs_
+>
+>>> _PingClassic.cs_
+>
+>> **TracerouteUtility(folder)**
+>>> _Traceroute.cs_
+
+
+***
+
+# Classes and working with methods.
+
+## class `IcmpRequestSender` [Nostatic]
+
+***
+
+_Makes an attempt to send an ICMP request._
+
+> Uses the standard Microsoft library - System.Net.NetworkInformation. 
+Creates instances of the Ping and PingReply classes.
+
+### Methods: 
+- `public PingReply RequestIcmp(string hostname)` - Accepts the name of the destination host to send a single ICMP-ECHO packet. [return **PingReply**]
+
+- `public PingReply RequestIcmp(string hostname, int timeout)` - Accepts the name of the destination host to send a single ICMP-ECHO packet, with the specified response timeout. [return **PingReply**]
+
+- ` public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)` - Allows the developer to fully customize the ICMP request. [PingOptions](https://docs.microsoft.com/ru-ru/dotnet/api/system.net.networkinformation.pingoptions?view=net-6.0) includes: _TTL_ and _DontFragment_. [return **PingReply**]
+
+
+## class `PingClassic` [Nostatic]
+
+***
+
+_Implements the classic behavior of the Windows ping utility._
+
+### Методы: 
+-  `public List<PingReply> RequestPing(string hostname)` - Accepts a hostname and makes 4 ICMP requests in its direction. Returns a list of PingReply objects. [return **List<PingReply>**]
+
+- `public List<PingReply> RequestPing(string hostname, int repeat)` - Gets the hostname and sends the number of ICMP requests specified in _repeat_ to it. [return **List<PingReply>**]
+
+- `public List<PingReply> RequestPing(string hostname, int timeout, int repeat)` - Receives a hostname and makes the number of ICMP requests specified in _repeat_ to it. Added the ability to set a timeout for waiting for a response from an ICMP request. [return **List<PingReply>**]
+
+
+## class `Traceroute` [Nostatic]
+
+***
+_Implements the traceroute utility in code. **DOES NOT** generate response delay statistics like it does in a Windows utility._
+
+### Поля: 
+> All settings are taken from the default settings in [documentation](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/ping) of the ping utility.
+
+- `private int _timeout` = 4000; - Specifies the maximum time (after sending a ping message) to wait for an ICMP ping response message in milliseconds by default.
+
+- `private int _maxTtl` = 30; - Specifies the default number of routing hosts that can forward a Ping packet before it is discarded.
+
+-  `private byte[] _buffer` = new byte[32]; - A default Byte array containing data sent with an ICMP ping message and returned with an ICMP ping response message.
+
+- `private bool _fragment` = false; - Specifies a value that controls the fragmentation of packets sent to the remote host.
+
+### Методы: 
+- public IEnumerable<string> GetIpTraceRoute(string hostname) - Returns a list of route IP addresses to the host specified in hostname. [return **IEnumerable<string>**]
+
+- `public IEnumerable<string> GetIpTraceRoute(string hostname, int timeout, byte[] buffer, bool frag, int ttl, int maxTll)` - Allows the user to fully customize the trace. A special feature is the indication of the TTL start for the ICMP packet in the _int ttl_ argument.[return **IEnumerable<string>**]
+
+- `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname)` - Returns a list of IP addresses on the route to the specified hostname, with detailed information about each node on the route. The information is contained in the PingReply object. [return **IEnumerable<PingReply>**]
+
+- `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname, int timeout, byte[] buffer, bool frag, int ttl, int maxTtl)` - Allows the user to fully customize the tracing detailed route tracing. A feature is the indication of the start _TTL_ for the ICMP packet in the _int ttl_ argument and the maximum number of hops in _maxTll_. [return **IEnumerable<PingReply>**]
+
+# Examples
+
+## Class IcmpRequestSender
+
+### `public PingReply RequestIcmp(string hostname)`
+
+```csharp
+using NetObserver.PingUtility;
+using System.Net.NetworkInformation;
+
+IcmpRequestSender testReques = new IcmpRequestSender();
+
+PingReply result = testReques.RequestIcmp("google.com");
+
+Console.WriteLine(result.Address);
+Console.WriteLine(result.RoundtripTime);
+Console.WriteLine(result.Options.Ttl);
+Console.WriteLine(result.Options.DontFragment);
+Console.WriteLine(result.Buffer.Length);
+```
+![image](https://user-images.githubusercontent.com/46771781/164613992-9144b53c-f42a-456e-85b8-0654a16badb0.png)
+
+***
+
+### `public PingReply RequestIcmp(string hostname, int timeout)`
+
+```csharp
+using NetObserver.PingUtility;
+using System.Net.NetworkInformation;
+
+IcmpRequestSender testReques = new IcmpRequestSender();
+
+PingReply result = testReques.RequestIcmp("google.com", 3000);
+
+Console.WriteLine(result.Address);
+Console.WriteLine(result.RoundtripTime);
+Console.WriteLine(result.Options.Ttl);
+Console.WriteLine(result.Options.DontFragment);
+Console.WriteLine(result.Buffer.Length);
+```
+
+![image](https://user-images.githubusercontent.com/46771781/164614541-e9de0b54-e702-4102-addc-a125e239391b.png)
+
+***
+
+### `public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)`
+
+```csharp
+using NetObserver.PingUtility;
+using System.Net.NetworkInformation;
+
+byte[] buffer = new byte[32];
+PingOptions options = new PingOptions() { Ttl = 32, DontFragment = true};
+
+IcmpRequestSender testReques = new IcmpRequestSender();
+
+PingReply result = testReques.RequestIcmp("google.com", 3000, buffer, options);
+
+Console.WriteLine(result.Address);
+Console.WriteLine(result.RoundtripTime);
+Console.WriteLine(result.Options.Ttl);
+Console.WriteLine(result.Options.DontFragment);
+Console.WriteLine(result.Buffer.Length);
+```
+
+![image](https://user-images.githubusercontent.com/46771781/164615474-c85b5cec-bf01-4454-aca6-4a41802b09ee.png)
+
+****
+
+## Class PingClassic
+
+### `public List<PingReply> RequestPing(string hostname)`
+
+```csharp
+using NetObserver.PingUtility;
+using System.Net.NetworkInformation;
+
+PingClassic testReques = new PingClassic();
+
+List<PingReply> result = testReques.RequestPing("google.com");
+
+foreach (PingReply reply in result)
+{
+    Console.WriteLine(reply.Address);
+    Console.WriteLine(reply.RoundtripTime);
+    Console.WriteLine(reply.Status);
+    Console.WriteLine("------------");
+}
+```
+
+![image](https://user-images.githubusercontent.com/46771781/164616593-451d2ccd-c3b1-48a8-bb14-78102ed7acc3.png)
+
+***
+
+### `public List<PingReply> RequestPing(string hostname, int repeat)`
+
+```csharp
+using NetObserver.PingUtility;
+using System.Net.NetworkInformation;
+
+PingClassic testReques = new PingClassic();
+
+List<PingReply> result = testReques.RequestPing("google.com", 7);
+
+foreach (PingReply reply in result)
+{
+    Console.WriteLine(reply.Address);
+    Console.WriteLine(reply.RoundtripTime);
+    Console.WriteLine(reply.Status);
+    Console.WriteLine("------------");
+}
+```
+![image](https://user-images.githubusercontent.com/46771781/164616930-f99ddfaf-0ebe-47c5-8d02-0d75be8d5230.png)
+
+***
+
+### `public List<PingReply> RequestPing(string hostname, int timeout, int repeat)`
+
+```csharp
+using NetObserver.PingUtility;
+using System.Net.NetworkInformation;
+
+PingClassic testReques = new PingClassic();
+
+List<PingReply> result = testReques.RequestPing("google.com", 2000 , 5);
+
+foreach (PingReply reply in result)
+{
+    Console.WriteLine(reply.Address);
+    Console.WriteLine(reply.RoundtripTime);
+    Console.WriteLine(reply.Status);
+    Console.WriteLine("------------");
+}
+```
+
+![image](https://user-images.githubusercontent.com/46771781/164617261-660ee06d-1bf4-426b-9fb5-7babb2f4c5b0.png)
+
+****
+
+## Class Traceroute
+
+### `public IEnumerable<string> GetIpTraceRoute(string hostname)`
+
+```csharp
+using NetObserver.TracerouteUtility;
+
+Traceroute testReques = new Traceroute();
+
+List<string> result = (List<string>)testReques.GetIpTraceRoute("google.com");
+
+foreach (string route in result)
+{
+    Console.WriteLine(route);
+}
+```
+![image](https://user-images.githubusercontent.com/46771781/164619542-8cbe30ad-f659-45c7-8ba6-d01f5e2bca62.png)
+
+
+***
+
+### `public IEnumerable<string> GetIpTraceRoute(string hostname, int timeout, byte[] buffer, bool frag = _fragment, int ttl = 1, int maxTll = _maxTtl)`
+
+```csharp
+using NetObserver.TracerouteUtility;
+
+string hostname = "google.com";
+int timeout = 2000;
+byte[] buffer = new byte[32];
+bool fraq = true;
+int ttl = 1; // Start value ttl!
+int maxTtl = 32; 
+
+Traceroute testReques = new Traceroute();
+
+List<string> result = (List<string>)testReques.GetIpTraceRoute(hostname, timeout, buffer, fraq, ttl, maxTtl);
+
+foreach (string route in result)
+{
+    Console.WriteLine(route);
+}
+```
+
+![image](https://user-images.githubusercontent.com/46771781/164621715-2fb70049-0138-49b3-b035-8d02b7924c1d.png)
+
+
+***
+
+### `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname)`
+
+```csharp
+using NetObserver.TracerouteUtility;
+using System.Net.NetworkInformation;
+
+string hostname = "google.com";
+
+Traceroute testReques = new Traceroute();
+
+List<PingReply> result = (List<PingReply>)testReques.GetDetailTraceRoute(hostname);
+
+var tpm = result;
+```
+![image](https://user-images.githubusercontent.com/46771781/164641325-9c780fe3-81fb-4689-ba57-f95752728785.png)
+
+***
+### `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname, int timeout, byte[] buffer, bool frag = _fragment, int ttl = 1, int maxTtl = _maxTtl)`
+
+```csharp
+using NetObserver.TracerouteUtility;
+using System.Net.NetworkInformation;
+
+string hostname = "google.com";
+int timeout = 2000;
+byte[] buffer = new byte[32];
+bool fraq = true;
+int ttl = 1; // Start value ttl!
+int maxTtl = 32; 
+
+Traceroute testReques = new Traceroute();
+
+List<PingReply> result = (List<PingReply>)testReques.GetDetailTraceRoute(hostname, timeout, buffer, fraq, ttl, maxTtl);
+
+foreach(PingReply route in result)
+{
+    Console.WriteLine(route.Address);
+    Console.WriteLine(route.RoundtripTime);
+    Console.WriteLine(route.Status);
+    Console.WriteLine("---------------");
+}
+```
+
+![image](https://user-images.githubusercontent.com/46771781/164628602-79cf306e-a569-4a2b-9c1c-a734616f6b9a.png)
+
+![image](https://user-images.githubusercontent.com/46771781/164629991-b205bb86-bc5d-4fed-8881-05f3e596276e.png)
+
