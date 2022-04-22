@@ -20,7 +20,7 @@
 
 _Делает попытку отправки ICMP запроса._
 
-> Использует при работе стандартную библиотеку Microsift - System.Net.NetworkInformation. 
+> Использует при работе стандартную библиотеку Microsoft - System.Net.NetworkInformation. 
 Создает экземпляры класса Ping и PingReply.
 
 ### Методы: 
@@ -28,7 +28,7 @@ _Делает попытку отправки ICMP запроса._
 
 - `public PingReply RequestIcmp(string hostname, int timeout)` - Принимает имя конечного хоста для отправки одного ICMP-ECHO пакета, с указанным таймаутом ожидания ответа. [return **PingReply**]
 
-- ` public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)` - Позволяет разработчику полностью кастомизировать ICMP запрос. [PingOptions](https://docs.microsoft.com/ru-ru/dotnet/api/system.net.networkinformation.pingoptions?view=net-6.0) включает в себя: _TTL_ и _DontFragment_. [return **PingReply**]
+- ` public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)` - Позволяет разработчику полностью кастомизировать ICMP запрос. [PingOptions](https://docs.microsoft.com/ru-ru/dotnet/api/system.net.networkinformation.pingoptions?view=netstandard-2.0) включает в себя: _TTL_ и _DontFragment_. [return **PingReply**]
 
 
 ## class `PingClassic` [Nostatic]
@@ -66,7 +66,7 @@ _Реализует с помощью кода утилиту traceroute. **НЕ
 
 - `public IEnumerable<string> GetIpTraceRoute(string hostname, int timeout, byte[] buffer, bool frag, int ttl, int maxTll)` - Позволяет пользователю полностью настроить трассировку. Особенностью является указание старта TTL для ICMP пакета в аргументе _int ttl_. [return **IEnumerable<string>**]
 
-- `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname)` -  Возвращает список IP-адресов маршрута до указанного в hostname хоста с детальной информацией, о каждом узле маршрута. Информация содержится в объекте PingReply . [return **IEnumerable<PingReply>**]
+- `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname)` - Возвращает список IP-адресов маршрута до указанного хоста с детальной информацией, о каждом узле маршрута. Информация содержится в объекте PingReply . [return **IEnumerable<PingReply>**]
 
 - `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname, int timeout, byte[] buffer, bool frag, int ttl, int maxTtl)` - Позволяет пользователю полностью настроить трассировку детальную трассировку маршрута. Особенностью является указание старта _TTL_ для ICMP пакета в аргументе _int ttl_ и максимального количества прыжков в _maxTll_. [return **IEnumerable<PingReply>**]
 
