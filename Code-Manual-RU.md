@@ -16,8 +16,6 @@
 
 ## class `IcmpRequestSender` [Nostatic]
 
-***
-
 _Делает попытку отправки ICMP запроса._
 
 > Использует при работе стандартную библиотеку Microsoft - System.Net.NetworkInformation. 
@@ -30,10 +28,9 @@ _Делает попытку отправки ICMP запроса._
 
 - ` public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)` - Позволяет разработчику полностью кастомизировать ICMP запрос. [PingOptions](https://docs.microsoft.com/ru-ru/dotnet/api/system.net.networkinformation.pingoptions?view=netstandard-2.0) включает в себя: _TTL_ и _DontFragment_. [return **PingReply**]
 
+***
 
 ## class `PingClassic` [Nostatic]
-
-***
 
 _Реализует классическое поведение утилиты ping в Windows._
 
@@ -44,10 +41,10 @@ _Реализует классическое поведение утилиты p
 
 - `public List<PingReply> RequestPing(string hostname, int timeout, int repeat)` - Принимает имя хоста и делает указанное в _repeat_ количество ICMP запросов в его сторону. Добавлена возможность установки таймаута ожидания ответа от ICMP запроса. [return **List<PingReply>**]
 
+***
 
 ## class `Traceroute` [Nostatic]
 
-***
 _Реализует с помощью кода утилиту traceroute. **НЕ** составляет статистику задержки ответа как это сделано в Windows утилите._
 
 ### Поля: 
@@ -62,13 +59,38 @@ _Реализует с помощью кода утилиту traceroute. **НЕ
 - `private bool _fragment` = false; - задает значение, которое управляет фрагментацией данных, отправляемых на удаленный узел.
 
 ### Методы: 
-- public IEnumerable<string> GetIpTraceRoute(string hostname) - Возвращает список IP-адресов маршрута до указанного в hostname хоста. [return **IEnumerable<string>**]
+- `public IEnumerable<string> GetIpTraceRoute(string hostname)` - Возвращает список IP-адресов маршрута до указанного в hostname хоста. [return **IEnumerable<string>**]
 
 - `public IEnumerable<string> GetIpTraceRoute(string hostname, int timeout, byte[] buffer, bool frag, int ttl, int maxTll)` - Позволяет пользователю полностью настроить трассировку. Особенностью является указание старта TTL для ICMP пакета в аргументе _int ttl_. [return **IEnumerable<string>**]
 
 - `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname)` - Возвращает список IP-адресов маршрута до указанного хоста с детальной информацией, о каждом узле маршрута. Информация содержится в объекте PingReply . [return **IEnumerable<PingReply>**]
 
 - `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname, int timeout, byte[] buffer, bool frag, int ttl, int maxTtl)` - Позволяет пользователю полностью настроить трассировку детальную трассировку маршрута. Особенностью является указание старта _TTL_ для ICMP пакета в аргументе _int ttl_ и максимального количества прыжков в _maxTll_. [return **IEnumerable<PingReply>**]
+
+
+***
+
+## class `LocalIp` [Nostatic] - Not in release.
+
+_Определяет локальный IP адрес хоста. В начале берет IP адреса назначенные "DHCP", если таких нет, идет смотреть назначенные "Вручную" ( Manual )._
+
+### Поля: 
+> Все настройки взяты из дефолтных настроек в [документации](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/ping) утилиты ping
+
+- `private static List<string> _listIp`; - Список для заполнения результатами работы приватных методов.
+
+
+### Методы: 
+- `public static string GetIpLocalhost()` - Возвращает IP-адрес локального хоста назначенный. [return **string**]
+
+
+
+
+
+---
+
+
+
 
 # Примеры
 
@@ -304,3 +326,20 @@ foreach(PingReply route in result)
 
 ![image](https://user-images.githubusercontent.com/46771781/164629991-b205bb86-bc5d-4fed-8881-05f3e596276e.png)
 
+***
+
+## Class LocalIp
+
+### `public static string GetIpLocalhost()`
+
+```csharp
+using NetObserver.IpAdressUtility;
+
+
+string result = LocalIp.GetIpLocalhost();
+
+Console.WriteLine(result);
+```
+![image](https://user-images.githubusercontent.com/46771781/164966104-474c64dd-fb9e-43a4-8c74-97612914d22b.png)
+
+***
