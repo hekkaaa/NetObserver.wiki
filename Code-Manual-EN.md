@@ -8,15 +8,15 @@
 >
 >> **TracerouteUtility(folder)**
 >>> _Traceroute.cs_
-
+>
+>> **IpAdressUtility(folder)**
+>>> _LocalIp.cs_
 
 ***
 
 # Classes and working with methods.
 
 ## class `IcmpRequestSender` [Nostatic]
-
-***
 
 _Makes an attempt to send an ICMP request._
 
@@ -30,27 +30,26 @@ Creates instances of the Ping and PingReply classes.
 
 - ` public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)` - Allows the developer to fully customize the ICMP request. [PingOptions](https://docs.microsoft.com/en-us/dotnet/api/system.net.networkinformation.pingoptions?view=netstandard-2.0) includes: _TTL_ and _DontFragment_. [return **PingReply**]
 
+***
 
 ## class `PingClassic` [Nostatic]
 
-***
-
 _Implements the classic behavior of the Windows ping utility._
 
-### Методы: 
+### Methods: 
 -  `public List<PingReply> RequestPing(string hostname)` - Accepts a hostname and makes 4 ICMP requests in its direction. Returns a list of PingReply objects. [return **List<PingReply>**]
 
 - `public List<PingReply> RequestPing(string hostname, int repeat)` - Gets the hostname and sends the number of ICMP requests specified in _repeat_ to it. [return **List<PingReply>**]
 
 - `public List<PingReply> RequestPing(string hostname, int timeout, int repeat)` - Receives a hostname and makes the number of ICMP requests specified in _repeat_ to it. Added the ability to set a timeout for waiting for a response from an ICMP request. [return **List<PingReply>**]
 
+***
 
 ## class `Traceroute` [Nostatic]
 
-***
 _Implements the traceroute utility in code. **DOES NOT** generate response delay statistics like it does in a Windows utility._
 
-### Поля: 
+### Field: 
 > All settings are taken from the default settings in [documentation](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/ping) of the ping utility.
 
 - `private int _timeout` = 4000; - Specifies the maximum time (after sending a ping message) to wait for an ICMP ping response message in milliseconds by default.
@@ -61,7 +60,7 @@ _Implements the traceroute utility in code. **DOES NOT** generate response delay
 
 - `private bool _fragment` = false; - Specifies a value that controls the fragmentation of packets sent to the remote host.
 
-### Методы: 
+### Methods: 
 - public IEnumerable<string> GetIpTraceRoute(string hostname) - Returns a list of route IP addresses to the host specified in hostname. [return **IEnumerable<string>**]
 
 - `public IEnumerable<string> GetIpTraceRoute(string hostname, int timeout, byte[] buffer, bool frag, int ttl, int maxTll)` - Allows the user to fully customize the trace. A special feature is the indication of the TTL start for the ICMP packet in the _int ttl_ argument.[return **IEnumerable<string>**]
@@ -69,6 +68,26 @@ _Implements the traceroute utility in code. **DOES NOT** generate response delay
 - `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname)` - Returns a list of IP addresses on the route to the specified hostname, with detailed information about each node on the route. The information is contained in the PingReply object. [return **IEnumerable<PingReply>**]
 
 - `public IEnumerable<PingReply> GetDetailTraceRoute(string hostname, int timeout, byte[] buffer, bool frag, int ttl, int maxTtl)` - Allows the user to fully customize the tracing detailed route tracing. A feature is the indication of the start _TTL_ for the ICMP packet in the _int ttl_ argument and the maximum number of hops in _maxTll_. [return **IEnumerable<PingReply>**]
+
+***
+
+## class `LocalIp` [Nostatic] - Not in release.
+
+_Specifies the local IP address of the host. At the beginning, it takes the IP addresses assigned "DHCP", if there are no such, it will give the address assigned "manually"._
+
+### Field: 
+
+- `private static List<string> _listIp`; - List to fill out the results of work methods.
+
+
+### Methods: 
+- `public static string GetIpLocalhost()` - Returns the IP address of the local host. [return **string**]
+
+
+
+
+***
+
 
 # Examples
 
@@ -304,3 +323,19 @@ foreach(PingReply route in result)
 
 ![image](https://user-images.githubusercontent.com/46771781/164629991-b205bb86-bc5d-4fed-8881-05f3e596276e.png)
 
+
+***
+
+## Class LocalIp
+
+### `public static string GetIpLocalhost()`
+
+```csharp
+using NetObserver.IpAdressUtility;
+
+
+string result = LocalIp.GetIpLocalhost();
+
+Console.WriteLine(result);
+```
+![image](https://user-images.githubusercontent.com/46771781/164966104-474c64dd-fb9e-43a4-8c74-97612914d22b.png)
