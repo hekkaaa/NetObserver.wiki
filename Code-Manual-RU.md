@@ -79,7 +79,7 @@ _Определяет локальный IP адрес хоста. В начал
 ### Поля: 
 
 - `private static List<string> _listIp`; - Список для заполнения результатами работы метода _GetIpv4Localhost()_.
-- `private static List<Tuple<PrefixOrigin, string>> _listTuples` - Список для заполнения результатами работы метода GetAllIpv4NetInterface()_.
+- `private static List<Tuple<PrefixOrigin, string>> _listTuples` - Список для заполнения результатами работы метода _GetAllIpv4NetInterface()_.
 
 ### Методы: 
 - `public static string GetIpLocalhost()` - Возвращает IP-адрес локального хоста. [return **string**]
