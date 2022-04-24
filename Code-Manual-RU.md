@@ -78,12 +78,12 @@ _Определяет локальный IP адрес хоста. В начал
 
 ### Поля: 
 
-- `private static List<string> _listIp`; - Список для заполнения результатами работы приватных методов.
-
+- `private static List<string> _listIp`; - Список для заполнения результатами работы метода _GetIpv4Localhost()_.
+- `private static List<Tuple<PrefixOrigin, string>> _listTuples` - Список для заполнения результатами работы метода GetAllIpv4NetInterface()_.
 
 ### Методы: 
 - `public static string GetIpLocalhost()` - Возвращает IP-адрес локального хоста. [return **string**]
-
+-  `public static List<Tuple<PrefixOrigin, string>> GetAllIpv4NetInterface(`) - Возвращает кортеж указывающий каким образом был задан префикс сети IP-адреса и сам IP-адрес. [return **List<Tuple<PrefixOrigin, string>>**]
 
 
 
@@ -331,16 +331,36 @@ foreach(PingReply route in result)
 
 ## Class LocalIp
 
-### `public static string GetIpLocalhost()`
+### `public static string GetIpv4Localhost()`
 
 ```csharp
 using NetObserver.IpAdressUtility;
 
 
-string result = LocalIp.GetIpLocalhost();
+string result = LocalIp.GetIpv4Localhost();
 
 Console.WriteLine(result);
 ```
-![image](https://user-images.githubusercontent.com/46771781/164966104-474c64dd-fb9e-43a4-8c74-97612914d22b.png)
+![image](https://user-images.githubusercontent.com/46771781/164979574-ab99bdb8-c62e-4316-b8d5-cb8aaebaecfa.png)
 
 ***
+
+### `public static List<Tuple<PrefixOrigin, string>> GetAllIpv4NetInterface()`
+
+```csharp
+using NetObserver.IpAdressUtility;
+using System.Net.NetworkInformation;
+
+List<Tuple<PrefixOrigin, string>> getList = LocalIp.GetAllIpv4NetInterface();
+
+foreach (var ip in getList)
+{
+    Console.WriteLine(ip.Item1);
+    Console.WriteLine(ip.Item2);
+    Console.WriteLine("-------");
+}
+```
+![image](https://user-images.githubusercontent.com/46771781/164979425-a52c023b-bbcf-43d1-97de-3f38e85dca7e.png)
+
+![image](https://user-images.githubusercontent.com/46771781/164979498-cdc1d12d-80a8-4ea9-82e4-81f7beed9462.png)
+
