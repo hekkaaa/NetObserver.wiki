@@ -8,7 +8,9 @@
 >
 >> **TracerouteUtility(folder)**
 >>> _Traceroute.cs_
-
+>
+>> **IpAdressUtility(folder)**
+>>> _LocalIp.cs_
 
 ***
 
@@ -75,13 +77,12 @@ _Реализует с помощью кода утилиту traceroute. **НЕ
 _Определяет локальный IP адрес хоста. В начале берет IP адреса назначенные "DHCP", если таких нет, идет смотреть назначенные "Вручную" ( Manual )._
 
 ### Поля: 
-> Все настройки взяты из дефолтных настроек в [документации](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/ping) утилиты ping
 
 - `private static List<string> _listIp`; - Список для заполнения результатами работы приватных методов.
 
 
 ### Методы: 
-- `public static string GetIpLocalhost()` - Возвращает IP-адрес локального хоста назначенный. [return **string**]
+- `public static string GetIpLocalhost()` - Возвращает IP-адрес локального хоста. [return **string**]
 
 
 
