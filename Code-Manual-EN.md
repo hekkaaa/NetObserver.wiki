@@ -400,7 +400,9 @@ var test = DnsInfo.DnsHostname("8.8.8.8");
 
 Console.WriteLine(test);
 ```
+
 ***
+
 ### `public static string[] DnsAliases(string hostname)`
 ```csharp
 using NetObserver.DnsUtility;
@@ -408,6 +410,7 @@ using NetObserver.DnsUtility;
 var test = DnsInfo.DnsAliases("ghs.googlehosted.com");
 
 Console.WriteLine(test);
+```
 
 ***
 
