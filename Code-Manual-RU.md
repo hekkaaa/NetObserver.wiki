@@ -415,6 +415,7 @@ using NetObserver.DnsUtility;
 var test = DnsInfo.DnsAliases("ghs.googlehosted.com");
 
 Console.WriteLine(test);
+```
 
 ***
 
