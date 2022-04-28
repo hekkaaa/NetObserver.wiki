@@ -11,6 +11,9 @@
 >
 >> **IpAdressUtility(folder)**
 >>> _LocalIp.cs_
+>
+>>**DnsUtility(folder)**
+>>>_DnsInfo.cs_
 
 ***
 
