@@ -72,7 +72,7 @@ _Реализует с помощью кода утилиту traceroute. **НЕ
 
 ***
 
-## class `LocalIp` [Nostatic] - Not in release.
+## class `LocalIp` - Will be in the next release - 1.1.0.
 
 _Определяет локальный IP адрес хоста. В начале берет IP адреса назначенные "DHCP", если таких нет, идет смотреть назначенные "Вручную" ( Manual )._
 
@@ -83,7 +83,22 @@ _Определяет локальный IP адрес хоста. В начал
 
 ### Методы: 
 - `public static string GetIpLocalhost()` - Возвращает IP-адрес локального хоста. [return **string**]
--  `public static List<Tuple<PrefixOrigin, string>> GetAllIpv4NetInterface(`) - Возвращает кортеж указывающий каким образом был задан префикс сети IP-адреса и сам IP-адрес. [return **List<Tuple<PrefixOrigin, string>>**]
+- `public static List<Tuple<PrefixOrigin, string>> GetAllIpv4NetInterface()` - Возвращает кортеж указывающий каким образом был задан префикс сети IP-адреса и сам IP-адрес. [return **List<Tuple<PrefixOrigin, string>>**]
+
+
+***
+
+## class `DnsInfo` - Will be in the next release - 1.1.0.
+
+_Разбивает простую функциональность разрешения доменных имен на отдельные задачи._
+
+### Методы: 
+- `public static string DnsHostname(string hostname)` - Получает DNS-имя хоста. [return **string**]
+- `public static string[] DnsAliases(string hostname)` - Получает список псевдонимов, связанных с хостом. [return **List<Tuple<PrefixOrigin, string>>**]
+- `public static IPAddress[] DnsAddressList(string hostname)` - Получает список IP-адресов, связанных с узлом. [return **string[]**]
+
+
+
 
 
 
@@ -363,4 +378,54 @@ foreach (var ip in getList)
 ![image](https://user-images.githubusercontent.com/46771781/164979425-a52c023b-bbcf-43d1-97de-3f38e85dca7e.png)
 
 ![image](https://user-images.githubusercontent.com/46771781/164979498-cdc1d12d-80a8-4ea9-82e4-81f7beed9462.png)
+
+***
+## Class DnsInfo
+
+### `public static string DnsHostname(string hostname)`
+
+```csharp
+using NetObserver.DnsUtility;
+
+var test = DnsInfo.DnsHostname("8.8.8.8");
+
+Console.WriteLine(test);
+```
+![image](https://user-images.githubusercontent.com/46771781/165822360-ba4b2607-a7a5-4dd8-a72a-2f0500374cd7.png)
+
+***
+
+### `public static string DnsHostname(string hostname)`
+
+```csharp
+using NetObserver.DnsUtility;
+
+var test = DnsInfo.DnsHostname("8.8.8.8");
+
+Console.WriteLine(test);
+```
+***
+### `public static string[] DnsAliases(string hostname)`
+```csharp
+using NetObserver.DnsUtility;
+
+var test = DnsInfo.DnsAliases("ghs.googlehosted.com");
+
+Console.WriteLine(test);
+
+***
+
+### `public static IPAddress[] DnsAddressList(string hostname)`
+
+```csharp
+using NetObserver.DnsUtility;
+
+var test = DnsInfo.DnsAddressList("google.com");
+
+foreach (var ip in test)
+{
+    Console.WriteLine(ip);
+}
+```
+![image](https://user-images.githubusercontent.com/46771781/165821583-18ea34c8-3b6c-42ab-8e4c-398c56993384.png)
 
