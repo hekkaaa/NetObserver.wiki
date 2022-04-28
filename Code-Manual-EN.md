@@ -11,6 +11,9 @@
 >
 >> **IpAdressUtility(folder)**
 >>> _LocalIp.cs_
+>
+>>**DnsUtility(folder)**
+>>>_DnsInfo.cs_
 
 ***
 
@@ -83,9 +86,18 @@ _Specifies the local IP address of the host. At the beginning, it takes the IP a
 
 ### Methods: 
 - `public static string GetIpLocalhost()` -Returns the IP address of the local host. [return **string**]
--  `public static List<Tuple<PrefixOrigin, string>> GetAllIpv4NetInterface(`) - Returns a tuple indicating how the network prefix of the IP address was set and the IP address itself. [return **List<Tuple<PrefixOrigin, string>>**]
+-  `public static List<Tuple<PrefixOrigin, string>> GetAllIpv4NetInterface()` - Returns a tuple indicating how the network prefix of the IP address was set and the IP address itself. [return **List<Tuple<PrefixOrigin, string>>**]
 
+***
 
+## class `DnsInfo` - Will be in the next release - 1.1.0.
+
+_Breaks down simple domain name resolution functionality into separate tasks._
+
+### Methods: 
+- `public static string DnsHostname(string hostname)` - Gets a DNS name of the host. [return **string**]
+- `public static string[] DnsAliases(string hostname)` - Gets a list of aliases that are associated with a host. [return **List<Tuple<PrefixOrigin, string>>**] !! [Warning](https://stackoverflow.com/questions/13205463/net-gethostbyaddress-aliases-only-showing-up-8-entries)!!
+- `public static IPAddress[] DnsAddressList(string hostname)` - Gets a list of IP addresses that are associated with a host. [return **string[]**]
 
 
 ***
@@ -362,3 +374,53 @@ foreach (var ip in getList)
 ![image](https://user-images.githubusercontent.com/46771781/164979425-a52c023b-bbcf-43d1-97de-3f38e85dca7e.png)
 
 ![image](https://user-images.githubusercontent.com/46771781/164979498-cdc1d12d-80a8-4ea9-82e4-81f7beed9462.png)
+
+***
+## Class DnsInfo
+
+### `public static string DnsHostname(string hostname)`
+
+```csharp
+using NetObserver.DnsUtility;
+
+var test = DnsInfo.DnsHostname("8.8.8.8");
+
+Console.WriteLine(test);
+```
+![image](https://user-images.githubusercontent.com/46771781/165822360-ba4b2607-a7a5-4dd8-a72a-2f0500374cd7.png)
+
+***
+
+### `public static string DnsHostname(string hostname)`
+
+```csharp
+using NetObserver.DnsUtility;
+
+var test = DnsInfo.DnsHostname("8.8.8.8");
+
+Console.WriteLine(test);
+```
+***
+### `public static string[] DnsAliases(string hostname)`
+```csharp
+using NetObserver.DnsUtility;
+
+var test = DnsInfo.DnsAliases("ghs.googlehosted.com");
+
+Console.WriteLine(test);
+
+***
+
+### `public static IPAddress[] DnsAddressList(string hostname)`
+
+```csharp
+using NetObserver.DnsUtility;
+
+var test = DnsInfo.DnsAddressList("google.com");
+
+foreach (var ip in test)
+{
+    Console.WriteLine(ip);
+}
+```
+![image](https://user-images.githubusercontent.com/46771781/165821583-18ea34c8-3b6c-42ab-8e4c-398c56993384.png)
