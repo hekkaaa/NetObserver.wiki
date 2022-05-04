@@ -12,8 +12,18 @@
 >> **IpAdressUtility(folder)**
 >>> _LocalIp.cs_
 >
+>>> _TCPPort.cs_
+>
+>>> _UDPPort.cs_
+>
 >>**DnsUtility(folder)**
 >>>_DnsInfo.cs_
+>
+>>**Model(folder)**
+>
+>>>PortReply.cs
+>
+>>>PortStatus
 
 ***
 
@@ -59,7 +69,7 @@ _Реализует с помощью кода утилиту traceroute. **НЕ
 
 - `private int _maxTtl` = 30; - Задает по умолчанию число узлов маршрутизации, которые могут переадресовывать пакет Ping, прежде чем он будет удален.
 
--  `private byte[] _buffer` = new byte[32]; - Массив Byte по умолчанию, содержащие данные, отправляемые с сообщением проверки связи ICMP и возвращаемые с сообщением ответа проверки связи ICMP. 
+- `private byte[] _buffer` = new byte[32]; - Массив Byte по умолчанию, содержащие данные, отправляемые с сообщением проверки связи ICMP и возвращаемые с сообщением ответа проверки связи ICMP. 
 
 - `private bool _fragment` = false; - задает значение, которое управляет фрагментацией данных, отправляемых на удаленный узел.
 
@@ -100,6 +110,47 @@ _Разбивает простую функциональность разреш
 - `public static string[] DnsAliases(string hostname)` - Получает список псевдонимов, связанных с хостом. [return **List<Tuple<PrefixOrigin, string>>**]
 - `public static IPAddress[] DnsAddressList(string hostname)` - Получает список IP-адресов, связанных с узлом. [return **string[]**]
 
+
+***
+
+
+## class `TCPPort` [Nostatic] - Will be in the next release - 1.1.0.
+
+_Пробует проверить открыт ли порт по протоколу TCP._
+
+> Рекомендуется предварительно проверить доступность удаленного хоста. Иначе, если хост не доступен - время работы метода будет сильно увеличена.
+
+### Методы: 
+- `public PortReply GetOpenPort(string hostname, int port)` - Проверяет открыт ли порт и возвращает объект информацией. [return **PortReply**]
+- `public List<PortReply> GetOpenPort(string hostname, int startPort, int endPort)` - Проверяет открыты ли порты в указанном диапазоне и возвращает объект информацией. [return **List<PortReply> **]
+
+
+***
+
+
+## enum `PortStatus` - Will be in the next release - 1.1.0.
+
+_Содержит перечисления статусов для работы в классе PortReply_
+
+### Перечисления: 
+-  Open = 1, Closed
+
+
+***
+
+
+## class `PortReply` [Nostatic] - Will be in the next release - 1.1.0.
+
+_Класс-модель для работы с утилитами проверки портов TCPPort и UDPPort_
+
+> Рекомендуется предварительно проверить доступность удаленного хоста. Иначе, если хост не доступен - время работы метода будет сильно увеличена.
+
+### Свойства: 
+- `public int Port { get; private set; }` - Должен содержать номер порта. Открыт для записи только через конструктор.
+- `public PortStatus Status { get; private set; }` - Должен содержать статус из enum PortStatus. Открыт для записи только через конструктор.
+
+### Конструктор: 
+- `public PortReply(int port, PortStatus status)` - Записывает передаваемые в свойства.
 
 
 
@@ -433,3 +484,35 @@ foreach (var ip in test)
 ```
 ![image](https://user-images.githubusercontent.com/46771781/165821583-18ea34c8-3b6c-42ab-8e4c-398c56993384.png)
 
+
+***
+
+### `public PortReply GetOpenPort(string hostname, int port)`
+
+```csharp
+using NetObserver.IpAdressUtility;
+
+var hostname = "8.8.8.8";
+
+TCPPort reqeuest = new TCPPort();
+var response = reqeuest.GetOpenPort(hostname, 27017);
+Console.WriteLine(response.Port);
+Console.WriteLine(response.Status.ToString());
+```
+![image](https://user-images.githubusercontent.com/46771781/166605947-9693e8d3-8c32-48b5-8f93-84c0361b239f.png)
+
+
+***
+
+### ` public List<PortReply> GetOpenPort(string hostname, int startPort, int endPort)`
+
+```csharp
+using NetObserver.IpAdressUtility;
+
+var hostname = "8.8.8.8";
+
+TCPPort reqeuest = new TCPPort();
+var response = reqeuest.GetOpenPort(hostname, 27017, 27020);
+Console.WriteLine(response.Count);
+```
+![image](https://user-images.githubusercontent.com/46771781/166606218-c0871941-cf94-47bb-ace5-d930fe8a3ab4.png)
