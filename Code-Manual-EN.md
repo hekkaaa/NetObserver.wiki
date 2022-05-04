@@ -12,8 +12,16 @@
 >> **IpAdressUtility(folder)**
 >>> _LocalIp.cs_
 >
+>>> _OpenPort.cs_
+>
 >>**DnsUtility(folder)**
 >>>_DnsInfo.cs_
+>
+>>**Model(folder)**
+>
+>>>PortReply.cs
+>
+>>>PortStatus
 
 ***
 
@@ -59,7 +67,7 @@ _Implements the traceroute utility in code. **DOES NOT** generate response delay
 
 - `private int _maxTtl` = 30; - Specifies the default number of routing hosts that can forward a Ping packet before it is discarded.
 
--  `private byte[] _buffer` = new byte[32]; - A default Byte array containing data sent with an ICMP ping message and returned with an ICMP ping response message.
+- `private byte[] _buffer` = new byte[32]; - A default Byte array containing data sent with an ICMP ping message and returned with an ICMP ping response message.
 
 - `private bool _fragment` = false; - Specifies a value that controls the fragmentation of packets sent to the remote host.
 
@@ -101,6 +109,49 @@ _Breaks down simple domain name resolution functionality into separate tasks._
 
 
 ***
+
+
+## class `OpenPort` [Nostatic] - Will be in the next release - 1.1.0.
+
+_Trying to check whether the port is open for the TCP protocol._
+
+> It is recommended to first check the availability of a remote host. Otherwise, if the host is not available - the working time of the method will be greatly increased.
+
+### Методы: 
+- `public PortReply GetOpenPort(string hostname, int port)` - Checks whether the port is open and returns the object with information. [return **PortReply**]
+- `public List<PortReply> GetOpenPort(string hostname, int startPort, int endPort)` - Checks whether the ports are open in the indicated range and returns the object with information. [return **List<PortReply> **]
+
+***
+
+## enum `PortStatus` - Will be in the next release - 1.1.0.
+
+_Contains enumeration of statuses for working in the PortredPly class._
+
+### Enumeration: 
+-  Open = 1, Closed
+
+
+***
+
+## class `PortReply` [Nostatic] - Will be in the next release - 1.1.0.
+
+_Model class for working with OpenPort class checking utilities._
+
+### Properties: 
+- `public int Port { get; private set; }` - Must contain the port number. Opens for recording only through the constructor.
+- `public PortStatus Status { get; private set; }` - Must contain the status from Enum Portstatus. Opens for recording only through the constructor.
+
+### Constructor: 
+- `public PortReply(int port, PortStatus status)` - Writes out the transmitted properties.
+
+
+
+
+
+***
+
+
+
 
 
 # Examples
@@ -427,3 +478,37 @@ foreach (var ip in test)
 }
 ```
 ![image](https://user-images.githubusercontent.com/46771781/165821583-18ea34c8-3b6c-42ab-8e4c-398c56993384.png)
+
+***
+## Class OpenPort
+
+### `public PortReply GetOpenPort(string hostname, int port)`
+
+```csharp
+using NetObserver.IpAdressUtility;
+
+var hostname = "8.8.8.8";
+
+OpenPort reqeuest = new OpenPort();
+var response = reqeuest.GetOpenPort(hostname, 27015);
+Console.WriteLine("Ready");
+Console.WriteLine(response.Port);
+Console.WriteLine(response.Status.ToString());
+```
+![image](https://user-images.githubusercontent.com/46771781/166626780-6f6ced49-89b0-4765-9e6e-e5b932765d7a.png)
+
+***
+
+### ` public List<PortReply> GetOpenPort(string hostname, int startPort, int endPort)`
+
+```csharp
+using NetObserver.IpAdressUtility;
+
+var hostname = "8.8.8.8";
+
+OpenPort reqeuest = new OpenPort();
+var response = reqeuest.GetOpenPort(hostname, 27013, 27017);
+Console.WriteLine("Ready");
+Console.WriteLine(response.Count);
+```
+![image](https://user-images.githubusercontent.com/46771781/166626651-1e1791a1-077b-46a7-aae8-9ea4a84c959e.png)
