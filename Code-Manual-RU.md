@@ -12,7 +12,7 @@
 >> **IpAdressUtility(folder)**
 >>> _LocalIp.cs_
 >
->>> _TCPPort.cs_
+>>> _OpenPort.cs_
 >
 >>> _UDPPort.cs_
 >
@@ -114,7 +114,7 @@ _Разбивает простую функциональность разреш
 ***
 
 
-## class `TCPPort` [Nostatic] - Will be in the next release - 1.1.0.
+## class `OpenPort` [Nostatic] - Will be in the next release - 1.1.0.
 
 _Пробует проверить открыт ли порт по протоколу TCP._
 
@@ -141,9 +141,7 @@ _Содержит перечисления статусов для работы 
 
 ## class `PortReply` [Nostatic] - Will be in the next release - 1.1.0.
 
-_Класс-модель для работы с утилитами проверки портов TCPPort и UDPPort_
-
-> Рекомендуется предварительно проверить доступность удаленного хоста. Иначе, если хост не доступен - время работы метода будет сильно увеличена.
+_Класс-модель для работы с утилитами проверки портов OpenPort_
 
 ### Свойства: 
 - `public int Port { get; private set; }` - Должен содержать номер порта. Открыт для записи только через конструктор.
@@ -486,6 +484,7 @@ foreach (var ip in test)
 
 
 ***
+## Class OpenPort
 
 ### `public PortReply GetOpenPort(string hostname, int port)`
 
@@ -494,13 +493,13 @@ using NetObserver.IpAdressUtility;
 
 var hostname = "8.8.8.8";
 
-TCPPort reqeuest = new TCPPort();
-var response = reqeuest.GetOpenPort(hostname, 27017);
+OpenPort reqeuest = new OpenPort();
+var response = reqeuest.GetOpenPort(hostname, 27015);
+Console.WriteLine("Ready");
 Console.WriteLine(response.Port);
 Console.WriteLine(response.Status.ToString());
 ```
-![image](https://user-images.githubusercontent.com/46771781/166605947-9693e8d3-8c32-48b5-8f93-84c0361b239f.png)
-
+![image](https://user-images.githubusercontent.com/46771781/166626780-6f6ced49-89b0-4765-9e6e-e5b932765d7a.png)
 
 ***
 
@@ -511,8 +510,9 @@ using NetObserver.IpAdressUtility;
 
 var hostname = "8.8.8.8";
 
-TCPPort reqeuest = new TCPPort();
-var response = reqeuest.GetOpenPort(hostname, 27017, 27020);
+OpenPort reqeuest = new OpenPort();
+var response = reqeuest.GetOpenPort(hostname, 27013, 27017);
+Console.WriteLine("Ready");
 Console.WriteLine(response.Count);
 ```
-![image](https://user-images.githubusercontent.com/46771781/166606218-c0871941-cf94-47bb-ace5-d930fe8a3ab4.png)
+![image](https://user-images.githubusercontent.com/46771781/166626651-1e1791a1-077b-46a7-aae8-9ea4a84c959e.png)
