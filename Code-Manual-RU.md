@@ -83,7 +83,7 @@ _Реализует с помощью кода утилиту traceroute. **НЕ
 
 ***
 
-## class `LocalIp` - Will be in the next release - 1.1.0.
+## class `LocalIp`.
 
 _Определяет локальный IP адрес хоста. В начале берет IP адреса назначенные "DHCP", если таких нет, идет смотреть назначенные "Вручную" ( Manual )._
 
@@ -99,7 +99,7 @@ _Определяет локальный IP адрес хоста. В начал
 
 ***
 
-## class `DnsInfo` - Will be in the next release - 1.1.0.
+## class `DnsInfo`.
 
 _Разбивает простую функциональность разрешения доменных имен на отдельные задачи._
 
@@ -112,7 +112,7 @@ _Разбивает простую функциональность разреш
 ***
 
 
-## class `OpenPort` [Nostatic] - Will be in the next release - 1.1.0.
+## class `OpenPort` [Nostatic].
 
 _Пробует проверить открыт ли порт по протоколу TCP._
 
@@ -126,7 +126,7 @@ _Пробует проверить открыт ли порт по проток�
 ***
 
 
-## enum `PortStatus` - Will be in the next release - 1.1.0.
+## enum `PortStatus`.
 
 _Содержит перечисления статусов для работы в классе PortReply._
 
@@ -137,7 +137,7 @@ _Содержит перечисления статусов для работы 
 ***
 
 
-## class `PortReply` [Nostatic] - Will be in the next release - 1.1.0.
+## class `PortReply` [Nostatic].
 
 _Класс-модель для работы с утилитами проверки портов класса OpenPort._
 
