@@ -82,7 +82,7 @@ _Implements the traceroute utility in code. **DOES NOT** generate response delay
 
 ***
 
-## class `LocalIp` [Nostatic] - Not in release.
+## class `LocalIp` [Nostatic]
 
 _Specifies the local IP address of the host. At the beginning, it takes the IP addresses assigned "DHCP", if there are no such, it will give the address assigned "manually"._
 
@@ -98,7 +98,7 @@ _Specifies the local IP address of the host. At the beginning, it takes the IP a
 
 ***
 
-## class `DnsInfo` - Will be in the next release - 1.1.0.
+## class `DnsInfo`
 
 _Breaks down simple domain name resolution functionality into separate tasks._
 
@@ -111,7 +111,7 @@ _Breaks down simple domain name resolution functionality into separate tasks._
 ***
 
 
-## class `OpenPort` [Nostatic] - Will be in the next release - 1.1.0.
+## class `OpenPort` [Nostatic]
 
 _Trying to check whether the port is open for the TCP protocol._
 
@@ -123,7 +123,7 @@ _Trying to check whether the port is open for the TCP protocol._
 
 ***
 
-## enum `PortStatus` - Will be in the next release - 1.1.0.
+## enum `PortStatus`
 
 _Contains enumeration of statuses for working in the PortredPly class._
 
@@ -133,7 +133,7 @@ _Contains enumeration of statuses for working in the PortredPly class._
 
 ***
 
-## class `PortReply` [Nostatic] - Will be in the next release - 1.1.0.
+## class `PortReply` [Nostatic]
 
 _Model class for working with OpenPort class checking utilities._
 
