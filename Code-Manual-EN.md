@@ -4,6 +4,8 @@
 >> **PingUtility(folder)**
 >>> _IcmpRequestSender.cs_
 >
+>>> _IcmpRequestSenderAsync.cs_
+>
 >>> _PingClassic.cs_
 >
 >> **TracerouteUtility(folder)**
@@ -19,9 +21,9 @@
 >
 >>**Model(folder)**
 >
->>>PortReply.cs
+>>>_PortReply.cs_
 >
->>>PortStatus
+>>>_PortStatus.cs_
 
 ***
 
@@ -40,6 +42,20 @@ Creates instances of the Ping and PingReply classes.
 - `public PingReply RequestIcmp(string hostname, int timeout)` - Accepts the name of the destination host to send a single ICMP-ECHO packet, with the specified response timeout. [return **PingReply**]
 
 - ` public PingReply RequestIcmp(string hostname, int timeout, byte[] buffer, PingOptions options)` - Allows the developer to fully customize the ICMP request. [PingOptions](https://docs.microsoft.com/en-us/dotnet/api/system.net.networkinformation.pingoptions?view=netstandard-2.0) includes: _TTL_ and _DontFragment_. [return **PingReply**]
+
+***
+
+## class `IcmpRequestSenderAsync` [Nostatic]
+
+_Makes an asynchronous sending of an ICMP request._
+
+> Uses the standard Microsoft library - System.Net.NetworkInformation. 
+Creates instances of the Pin.
+
+### Методы: 
+- `public async Task<PingReply> RequestPingAsync(string hostname)` - Accepts the name of the destination host to send a single asynchronous ICMP-ECHO packet. [return **Task<PingReply>**]
+
+- `public PingReply RequestIcmp(string hostname, int timeout)` - Accepts the name of the destination host to send a single asynchronous ICMP-ECHO packet, with the specified response timeout. [return **Task<PingReply>**]
 
 ***
 
@@ -220,6 +236,71 @@ Console.WriteLine(result.Buffer.Length);
 ```
 
 ![image](https://user-images.githubusercontent.com/46771781/164615474-c85b5cec-bf01-4454-aca6-4a41802b09ee.png)
+
+****
+
+## Class IcmpRequestSenderAsync
+
+### `public async Task<PingReply> RequestPingAsync(string hostname)`
+
+```csharp
+using NetObserver.PingUtility;
+using System.Net.NetworkInformation;
+
+IcmpRequestSenderAsync test = new IcmpRequestSenderAsync();
+
+List<string> list1 = new List<string> { "ya.ru", "8.8.8.8", "vk.com" };
+
+foreach(string s in list1)
+{
+    var rr = Test(s, 1000);
+    Console.WriteLine(rr.Result.Buffer);
+    Console.WriteLine("------");
+}
+
+async Task<PingReply> Test(string name, int timeout)
+{
+    var res =  await test.RequestPingAsync(name);
+    Console.Write(res.Address + " : " + res.RoundtripTime);
+    Console.WriteLine();
+    Console.WriteLine(DateTime.UtcNow);
+    Console.WriteLine();
+    return res;
+}
+```
+![image](https://user-images.githubusercontent.com/46771781/169709798-3e432073-d52a-45e8-ac3a-6699d2bd8573.png)
+
+
+***
+
+### `public async Task<PingReply> RequestPingAsync(string hostname)`
+
+```csharp
+using NetObserver.PingUtility;
+using System.Net.NetworkInformation;
+
+IcmpRequestSenderAsync test = new IcmpRequestSenderAsync();
+
+List<string> list1 = new List<string> { "ya.ru", "8.8.8.8", "vk.com" };
+
+foreach(string s in list1)
+{
+    var rr = Test(s, 1000);
+    Console.WriteLine(rr.Result.Buffer);
+    Console.WriteLine("------");
+}
+
+async Task<PingReply> Test(string name, int timeout)
+{
+    var res =  await test.RequestPingAsync(name , 4000);
+    Console.Write(res.Address + " : " + res.RoundtripTime);
+    Console.WriteLine();
+    Console.WriteLine(DateTime.UtcNow);
+    Console.WriteLine();
+    return res;
+}
+```
+![image](https://user-images.githubusercontent.com/46771781/169709880-7a4bc72f-f49c-4c0b-a874-a42396bb8f03.png)
 
 ****
 
