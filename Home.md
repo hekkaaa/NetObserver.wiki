@@ -62,9 +62,8 @@ and a complete list of platforms and versions, you can find in the official <a h
 
 ## Help
 If you want to help write a package, you can always contact the developer through:
-- Telegram: <https://t.me/Hekkaaa>
 - Email: <Laiserk24SKA@gmail.com>
-- Twitter: <https://twitter.com/AlexandrDimko>
+
 
 
 ***
@@ -134,6 +133,4 @@ If you want to help write a package, you can always contact the developer throug
 
 ## Помощь
 Если вы хотите помочь в написании пакета, то всегда можете связаться с разработчиком через:
-- Telegram: <https://t.me/Hekkaaa>
 - Email: <Laiserk24SKA@gmail.com>
-- Twitter: <https://twitter.com/AlexandrDimko>
