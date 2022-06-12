@@ -129,8 +129,3 @@ If you want to help write a package, you can always contact the developer throug
   </tr>
 </table>
 и полный список платформ и версии, Вы можете найти в <a href="https://docs.microsoft.com/en-us/dotnet/standard/net-standard?tabs=net-standard-2-0">официальной документации</a>
-
-
-## Помощь
-Если вы хотите помочь в написании пакета, то всегда можете связаться с разработчиком через:
-- Email: <Laiserk24SKA@gmail.com>
