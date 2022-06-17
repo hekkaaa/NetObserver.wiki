@@ -60,11 +60,6 @@ But we always need help with:
 </table>
 and a complete list of platforms and versions, you can find in the official <a href="https://docs.microsoft.com/en-us/dotnet/standard/net-standard?tabs=net-standard-2-0">documentation</a>
 
-## Help
-If you want to help write a package, you can always contact the developer through:
-- Email: <Laiserk24SKA@gmail.com>
-
-
 
 ***
 
