@@ -8,8 +8,12 @@
 >
 >>> _PingClassic.cs_
 >
+>>> _PingClassicAsync.cs_
+>
 >> **TracerouteUtility(folder)**
 >>> _Traceroute.cs_
+>
+>>> _TracerouteAsync.cs_
 >
 >> **IpAdressUtility(folder)**
 >>> _LocalIp.cs_
@@ -61,7 +65,7 @@ _Делает асинхронную отправку ICMP запроса._
 ***
 
 
-## class `PingClassic` [Nostatic]
+## class `PingClassic`\ `PingClassicAsync` [Nostatic]
 
 _Реализует классическое поведение утилиты ping в Windows._
 
@@ -74,7 +78,7 @@ _Реализует классическое поведение утилиты p
 
 ***
 
-## class `Traceroute` [Nostatic]
+## class `Traceroute` \ `TracerouteAsync` [Nostatic]
 
 _Реализует с помощью кода утилиту traceroute. **НЕ** составляет статистику задержки ответа как это сделано в Windows утилите._
 
