@@ -8,8 +8,12 @@
 >
 >>> _PingClassic.cs_
 >
+>>> _PingClassicAsync.cs_
+>
 >> **TracerouteUtility(folder)**
 >>> _Traceroute.cs_
+>
+>>> _TracerouteAsync.cs_
 >
 >> **IpAdressUtility(folder)**
 >>> _LocalIp.cs_
@@ -59,7 +63,7 @@ Creates instances of the Pin.
 
 ***
 
-## class `PingClassic` [Nostatic]
+## class `PingClassic` \ `PingClassicAsync` [Nostatic]
 
 _Implements the classic behavior of the Windows ping utility._
 
@@ -72,7 +76,7 @@ _Implements the classic behavior of the Windows ping utility._
 
 ***
 
-## class `Traceroute` [Nostatic]
+## class `Traceroute` \ `TracerouteAsync` [Nostatic]
 
 _Implements the traceroute utility in code. **DOES NOT** generate response delay statistics like it does in a Windows utility._
 
